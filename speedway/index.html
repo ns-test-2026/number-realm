@@ -456,6 +456,34 @@ h2{font-family:var(--display);font-weight:400;font-size:20px;margin:0 0 10px;let
 .gempty{background:#F2F4F7;border-radius:12px;padding:14px;font-weight:700}
 .gconfirm{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#FDE2DC;border-radius:12px;padding:8px 12px;font-weight:800}
 .namenote{font-size:14px;color:var(--muted);margin:8px 0 0;font-weight:700}
+/* hundreds, tens & ones lesson */
+.pvbox{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.pvcol{display:flex;flex-direction:column;align-items:center;gap:6px;background:#F2F4F7;border-radius:12px;padding:8px 10px;min-width:96px}
+.pvset{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;max-width:150px;min-height:34px;align-items:flex-end}
+.pv{display:block;border:2px solid var(--ink)}
+.pv.flat{width:30px;height:30px;background:#F59E0B;background-image:linear-gradient(rgba(0,0,0,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.18) 1px,transparent 1px);background-size:3px 3px}
+.pv.rod{width:7px;height:32px;background:#2EC4B6}
+.pv.cube{width:8px;height:8px;background:#4F8EF7}
+.pv0{color:var(--muted);font-weight:800;font-size:13px}
+.pvd{font-family:var(--display);font-size:28px}
+/* subtraction blocks: vertical tower, going low */
+#leftBody .qshow:has(+ .subviz:not(.off)){min-height:0;padding-top:8px;padding-bottom:8px}
+.svwrap{display:flex;align-items:flex-end;gap:14px}
+.svstack{display:flex;align-items:stretch;gap:5px;flex:none}
+.svcol{display:flex;flex-direction:column;gap:2px;width:30px}
+.svcol .bk{display:block;width:30px;height:12px;border-radius:3px;border:2px solid var(--ink);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.svcol .bk.ten{background:#F59E0B}
+.svcol .bk.one{background:#4F8EF7}
+.svcol .bk.take{animation:svoff .45s ease-in forwards;animation-delay:var(--d)}
+@keyframes svoff{40%{transform:translateX(-25%);background:#FF6B6B}100%{transform:translateX(-35%);background:transparent;border-style:dashed;border-color:#B6BAC4;box-shadow:none}}
+.svbrace{display:flex;flex-direction:column;gap:2px;width:22px}
+.svbrace span{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:var(--muted);border-left:3px solid #C3C7CF;border-radius:4px 0 0 4px;min-height:0}
+.svbrace .b1{color:#2F6FD6;border-color:#4F8EF7}.svbrace .b1[style*="flex:0"]{display:none}
+.svbrace .b10{color:#B86E00;border-color:#F59E0B}
+.svside{flex:1;display:flex;flex-direction:column;justify-content:space-between;align-self:stretch;gap:10px}
+.svsay{font-weight:800;font-size:19px;line-height:1.3}
+.svlow{display:block;color:#7C3AED;font-size:22px}
+.svnum{color:#D92D20;font-size:1.15em}
 /* subtraction blocks */
 .subviz{margin-top:8px;background:#F2F4F7;border-radius:14px;padding:8px 10px 10px}
 .subviz.off{background:none;padding:0;text-align:right}
@@ -519,6 +547,9 @@ h2{font-family:var(--display);font-weight:400;font-size:20px;margin:0 0 10px;let
   #setup h2{margin-bottom:6px}
 }
 .headbtns{display:flex;gap:6px;flex-wrap:wrap}
+.coinban{display:flex;align-items:center;gap:10px;background:#FFF4CC;border:3px solid var(--ink);border-radius:14px;padding:8px 12px;margin:8px 0 4px;font-size:14.5px;line-height:1.3}
+.coinban .cbig{font-size:30px;flex:none}
+.endcard .coinwin{background:#FFF4CC;border:3px solid var(--ink);border-radius:12px;padding:6px 10px;font-weight:800;margin:6px 0}
 .racehead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .racehead h2{margin:0 0 10px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
@@ -537,6 +568,7 @@ h2{font-family:var(--display);font-weight:400;font-size:20px;margin:0 0 10px;let
   <section id="setup" aria-label="Race setup">
     <div class="card">
       <div class="racehead"><h2>Who's racing?</h2><span class="headbtns"><button class="chunk" id="shopBtn" type="button">🏆 Prize Shop</button><button class="chunk" id="statsBtn" type="button">Grown-ups 📊</button></span></div>
+      <div class="coinban"><span class="cbig">🪙</span><span><b>Race to earn coins!</b> Every right answer earns coins, and <b>winning the race earns the most</b>. Spend them in the <b>🏆 Prize Shop</b> on cool stuff for your ride: hats, trails, ride-along buddies, horns and more!</span></div>
       <div class="modes" role="group" aria-label="Race mode">
         <button class="seg" type="button" data-mode="bot">1 player vs. Snoozy</button>
         <button class="seg" type="button" data-mode="solo">1 player, just drive</button>
@@ -798,27 +830,18 @@ function sub20Q(a,b){
    Pure CSS animation on its own element, so the problem shows up and can be answered right away. */
 let svOn=load("ns-subviz"); if(svOn==null)svOn=true;
 const svWanted=()=>svOn&&G.q&&G.q.kind==="sub20"&&!!$("#subviz");
-/* Go high: take away the ones on top to get down to 10, then take the rest from the 10. Whole animation is about 1 second. */
+/* Going low: the number is a tower. The first ten blocks (bottom) are one color, the ones above ten another color.
+   The blocks being taken come off the bottom of the ten, then the child is asked how many are left. The answer is never shown. */
 function subVizHTML(a,b){
-  const ones=a-10, cross=b>ones&&ones>0, gap=.07, T1=.2;
-  const top=new Map(), bot=new Map();
-  let steps,T2,glowAt;
-  if(!cross){
-    for(let k=0;k<b;k++)top.set(ones-1-k,T1+k*gap);
-    T2=T1+b*gap+.15; glowAt=T2+.2;
-    steps=[`${a} is 10 and ${ones}.`,`Take ${b} from the top: &nbsp;${ones} − ${b} = ${ones-b}`,`10 and ${ones-b} make <b class="q">?</b>`];
-  }else{
-    const r=b-ones;
-    for(let k=0;k<ones;k++)top.set(ones-1-k,T1+k*gap);
-    T2=T1+ones*gap+.2;
-    for(let k=0;k<r;k++)bot.set(9-k,T2+k*gap);
-    glowAt=T2+r*gap+.2;
-    steps=[`Take away <b>${ones}</b> to get down to 10.`,`${b} is ${ones} and ${r}, so take away <b>${r}</b> more.`,`10 − ${r} = <b class="q">?</b>`];
-  }
-  const row=(n,taken,cls,label)=>`<div class="svrow ${cls}"><span class="svlab">${label}</span><div class="svbk">${range(10).map(i=>i>=n?`<i class="sp"></i>`:taken.has(i)?`<i class="bk take" style="--d:${taken.get(i).toFixed(2)}s"></i>`:`<i class="bk keep" style="--g:${glowAt.toFixed(2)}s"></i>`).join("")}</div></div>`;
-  return `<div class="svtop"><b class="svtitle">${cross?"⬆ Go high: get to 10 first":"Take from the top"}</b><span class="svbtns"><button type="button" class="svb" data-sv="again" aria-label="Play the blocks again">↻</button><button type="button" class="svb" data-sv="off">Hide</button></span></div>`+
-    `<div class="svtower">${row(ones,top,"ones",ones===10?"10":"ones")}${row(10,bot,"ten","10")}</div>`+
-    `<div class="svsteps">${steps.map((t,i)=>`<div class="svst" style="--d:${[0,T1,T2][i].toFixed(2)}s">${t}</div>`).join("")}</div>`;
+  const ones=a-10;
+  const col=[]; // bottom to top: a still tower, nothing taken away, so the answer isn't shown
+  for(let i=0;i<10;i++)col.push(`<i class="bk ten"></i>`);
+  for(let i=0;i<ones;i++)col.push(`<i class="bk one"></i>`);
+  const tower=`<div class="svcol">${col.reverse().join("")}</div>`;
+  const brace=`<div class="svbrace"><span class="b1" style="flex:${ones}">${ones}</span><span class="b10" style="flex:10">10</span></div>`;
+  return `<div class="svwrap"><div class="svstack">${brace}${tower}</div>`+
+    `<div class="svside"><div class="svtop"><span class="svbtns"><button type="button" class="svb" data-sv="off">Hide</button></span></div>`+
+    `<div class="svsay"><b class="svlow">Going Low!</b> Take away <b class="svnum">${b}</b> from the ten. How many are left?</div></div></div>`;
 }
 function drawSubViz(){
   const el=$("#subviz"); if(!el||!G.q||G.q.kind!=="sub20")return;
@@ -971,6 +994,7 @@ const FOCUS=[
  {id:"skip",name:"Skip counting (2s, 5s, 10s)",gen(){const st=pickOne([2,5,10]),s=st*R(0,6);const seq=[s,s+st,s+2*st];return {seq,step:st,kind:"skip",text:`${seq.join(", ")}, ?`,html:`${seq.join(", ")}, <span class="ans" data-a>?</span>`,say:`Count by ${st}s. ${seq.join(", ")}, what comes next?`,answer:s+3*st}}},
  {id:"miss",name:"Missing number (8 + ☐ = 13)",gen(){const a=R(2,9),sum=R(a+2,Math.min(18,a+9));return {a,sum,kind:"miss",text:`${a} + ☐ = ${sum}`,html:`${a} + ${BX} = ${sum}`,say:`${a} plus what makes ${sum}?`,answer:sum-a}}},
  {id:"tenmore",name:"10 more & 10 less",gen(){const more=Math.random()<.5,n=more?R(10,89):R(20,99),ans=more?n+10:n-10;return {a:n,b:10,more,kind:"tenmore",small:true,text:`10 ${more?"more":"less"} than ${n}`,html:`10 ${more?"more":"less"} than <b>${n}</b> = <span class="ans" data-a>?</span>`,say:`What is 10 ${more?"more":"less"} than ${n}?`,answer:ans,choices:shuffle([ans,more?n+1:n-1,more?n+20:n-20].filter(v=>v>=0).slice(0,3))}}},
+ {id:"placeval3",name:"Hundreds, tens & ones (place value)",gen(){const n=R(101,999),w=pickOne(["hundreds","tens","ones"]);return {n,which:w,kind:"placeval3",small:true,text:`${w} in ${n}`,html:`How many <b>${w}</b> in ${n}?<br><span class="ans" data-a>?</span>`,say:`How many ${w} are in ${n}?`,answer:w==="hundreds"?Math.floor(n/100):w==="tens"?Math.floor(n/10)%10:n%10}}},
  {id:"placeval",name:"Tens & ones (place value)",gen(){const n=R(11,99),w=Math.random()<.6?"tens":"ones";return {n,which:w,kind:"placeval",small:true,text:`${w} in ${n}`,html:`How many <b>${w}</b> in ${n}?<br><span class="ans" data-a>?</span>`,say:`How many ${w} are in ${n}?`,answer:w==="tens"?Math.floor(n/10):n%10}}},
  {id:"compare",name:"Which is bigger?",gen(){let a=R(10,99),b=R(10,99);if(Math.random()<.4)b=Math.floor(a/10)*10+R(0,9);while(b===a)b=R(10,99);return {a,b,kind:"compare",small:true,choices:shuffle([a,b]),text:`${a} or ${b}`,html:`Which is bigger?<br>${a} or ${b}`,say:`Which is bigger, ${a} or ${b}?`,answer:Math.max(a,b)}}},
  {id:"add3",name:"Adding three numbers",gen(){let n=Math.random()<.7?(x=>[x,10-x,R(1,9)])(R(1,9)):[R(1,9),R(1,9),R(1,9)];n=shuffle(n);return {nums:n,kind:"add3",text:n.join(" + "),html:`${n.join(" + ")} = <span class="ans" data-a>?</span>`,say:n.join(" plus "),answer:n[0]+n[1]+n[2]}}},
@@ -1003,8 +1027,8 @@ const FOCUS=[
 /* Skills by grade, in the order a class usually meets them. */
 const GRADE_SKILLS={
   1:["add5","add10","sub10","make10","doubles","add20","sub20","mix20","miss","blank10","word1","tens","tenmore","placeval","compare","add2","mix1"],
-  2:["add20","sub20","mix20","blank20","add3","add2","addre","subre","tenmore","skip","coins","groups","word2","mix1","mix2","mix3"],
-  3:["add20","sub20","mul5","mul10","div","missfac","blankmd","multen","round10","round100","addre","subre","word3","mix1","mix2","mix3"],
+  2:["add20","sub20","mix20","blank20","add3","add2","addre","subre","tenmore","placeval","placeval3","skip","coins","groups","word2","mix1","mix2","mix3"],
+  3:["add20","sub20","placeval","placeval3","mul5","mul10","div","missfac","blankmd","multen","round10","round100","addre","subre","word3","mix1","mix2","mix3"],
   4:["exp","sqrt","alg1","alg2","word4","mix4"],
 };
 const gradeOf=pl=>pl.grade||[1,2,3,4].find(g=>GRADE_SKILLS[g].includes(pl.focus))||1;
@@ -1352,6 +1376,8 @@ const SNOOZY_LINES=["Snoozy stopped for a nap. Zzz…","Snoozy is watching a but
 const CHEERS=["Vroom vroom!","You got it!","Super speedy!","Nailed it!","Beep beep, yes!","Zoom zoom!","Wheels of steel!","Awesome!","Honk honk, correct!","Smarty wheels!"];
 const DRIVE_SAYS=["Wheee!","Beep beep!","Coming through!","Excuse me, pigeon!","Vroom!","Honk honk!","Zoom!","Which way?!","Yee-haw!","Tooot!"];
 const INTRO_LINE="Let's rev your engine and show off your math skills! Good luck out there, racer!";
+const COIN_LINE="Win the race to earn coins, then spend them in the Prize Shop on cool stuff for your ride!";
+let coinTold=false;
 /* Recorded clips (published next to this page). If one can't play, the game falls back to the browser voice. */
 const NO_VOICE=true; // voiceovers are off: they sounded robotic on iPads
 const CLIPS={opening:"audio/opening.mp3",parade:"audio/parade.mp3"};const CLIP_EL={};
@@ -1931,7 +1957,7 @@ function startRace(){
   document.querySelectorAll(".tok").forEach(e=>e.classList.toggle("space",SET.world==="space"||SET.world==="outer"));
   clearInterval(G.critterT); G.critterT=setInterval(critter,7000); setTimeout(critter,1500);
   window.scrollTo({top:0,behavior:"smooth"});
-  const g0=G;(async()=>{sfx("vroom");toast("🏁",INTRO_LINE);const t0=Date.now();if(!(await playClip("opening")))await sayPop(INTRO_LINE);
+  const g0=G;(async()=>{sfx("vroom");toast("🏁",INTRO_LINE+" 🪙 "+COIN_LINE);const t0=Date.now();if(!(await playClip("opening")))await sayPop(INTRO_LINE);if(!coinTold){coinTold=true;await sayPop(COIN_LINE)}
   await sleep(Math.max(0,2200-(Date.now()-t0))); if(G!==g0||G.over)return;
   if(SET.world==="space"){sfx("zap");const msg=`Your car is now a spaceship! Mission: fly from Earth to ${M.names[M.finish]}. 3, 2, 1, blast off!`;setTimeout(()=>{follow(G.players[0],true);toast("🚀",msg);speakPop(msg)},300);setTimeout(beginTurn,3800)}
   else if(metro){sfx("doors");const msg=`Your mission: ride from ${M.names[M.start]} to ${M.names[M.finish]}. ${M.goal}`;setTimeout(()=>{follow(G.players[0],true);toast("🚇",msg);speakPop(msg)},300);setTimeout(beginTurn,3400)}
@@ -2370,6 +2396,13 @@ function lesson(q,focus){
     return {title:`10 ${q.more?"more":"less"}`,html:`<div class="lrow">${tchart()}${box("One jump of 10",numberLine(lo,hi,[{from:a,to:ans,label:q.more?"+10":"−10"}],ans),true)}</div>`,
       run:tScript(a,10,q.more?"+":"−"),
       steps:[`${a} is ${tensOnes(t,o)}.`,`10 ${q.more?"more means add":"less means take away"} <b>1 ten</b>.`,`Only the tens digit changes: ${t} → ${q.more?t+1:t-1}. The ones stay ${o}.`,`So the answer is <b>${ans}</b>!`]};
+  }
+  if(kind==="placeval3"){
+    const n=q.n,h=Math.floor(n/100),t=Math.floor(n/10)%10,o=n%10;
+    const blocks=(k,c)=>range(k).map(()=>`<i class="pv ${c}"></i>`).join("")||`<span class="pv0">none</span>`;
+    return {title:"Hundreds, tens and ones",hint:`Read ${n} from left to right: hundreds, then tens, then ones. Which spot is the ${q.which}?`,
+      html:`<div class="lrow"><div class="pvbox"><div class="pvcol"><b>Hundreds</b><div class="pvset">${blocks(h,"flat")}</div><span class="pvd">${h}</span></div><div class="pvcol"><b>Tens</b><div class="pvset">${blocks(t,"rod")}</div><span class="pvd">${t}</span></div><div class="pvcol"><b>Ones</b><div class="pvset">${blocks(o,"cube")}</div><span class="pvd">${o}</span></div></div></div>`,
+      steps:[`In ${n}, the digits are hundreds, tens and ones, from left to right.`,`${n} is ${h} hundreds, ${t} tens and ${o} ones.`,`So there are <b>${ans}</b> ${q.which}!`]};
   }
   if(kind==="placeval"){
     const n=q.n,t=Math.floor(n/10),o=n%10;
@@ -3081,6 +3114,7 @@ function endCard(p){
     <div>${human?"🏆 First to the finish!":"Snoozy is so surprised it almost woke up. Rematch?"}</div>
     <div class="stats">${hs.map(h=>`<span>${esc(h.name)}: ${h.correct} right out of ${h.asked} · 🐔 ${h.chickens+h.chickenTurns*3} chickens${h.traps?` · escaped ${h.traps} Humdinger trap${h.traps>1?"s":""}`:""}${h.pals.length?` · gave rides to ${h.pals.join(" ")}`:""}${h.riders.length?` · picked up ${h.riders.join(" ")}`:""}</span>`).join("")}</div>
     <div class="stats">${hs.map(h=>`<span>🪙 ${esc(h.name)} earned <b>${h.earned||0}</b> coins (now ${wallet(h.name).coins})</span>`).join("")}</div>
+    <div class="coinwin">${human?`🪙 Winning earned you the most coins! Tap <b>🏆 Prize Shop</b> to spend them on cool stuff for your ride.`:`🪙 You still earned coins! Win the next race to earn even more, then spend them in the <b>🏆 Prize Shop</b>.`}</div>
     <div class="row"><button type="button" class="chunk go" id="againBtn">Race again!</button><button type="button" class="chunk" id="shop2">🏆 Prize Shop</button><button type="button" class="chunk" id="replayBtn">Watch the parade again</button><button type="button" class="chunk" id="garage2">Change world, ride or math</button></div></div>`);
   $("#againBtn").onclick=()=>{P.hidden=true;startRace()};
   $("#replayBtn").onclick=()=>parade(p);
